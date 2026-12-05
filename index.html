@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No Pressure Lab — Useful tech. Private by design.</title>
+  <meta name="description" content="No Pressure Lab is an independent studio building privacy-first apps, open data tools and IoT hardware solutions: peakit, SurfIt, the Aragón Datacenter Map and Climate-Silent Coverage.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="canonical" href="https://nopressurelab.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nopressurelab.com/">
+  <meta property="og:title" content="No Pressure Lab — Useful tech. Private by design.">
+  <meta property="og:description" content="Privacy-first apps, open data tools and IoT hardware solutions: peakit, SurfIt, the Aragón Datacenter Map and Climate-Silent Coverage.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316150f'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23b6f36b' stroke-width='5'/%3E%3Cpath d='M32 19v13l9 5' stroke='%23b6f36b' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #faf8f2;
+      --ink: #16150f;
+      --muted: #6c685f;
+      --line: #d7d2c6;
+      --accent: #b6f36b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--accent); color: var(--ink); }
+
+    a { color: inherit; }
+
+    .site-header,
+    main,
+    .site-footer {
+      padding-inline: clamp(20px, 5vw, 56px);
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font: 500 11px/1 var(--mono);
+    }
+
+    .brand em {
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      gap: clamp(14px, 2.5vw, 28px);
+      font-size: 13px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: clamp(72px, 11vw, 144px) 0 clamp(56px, 9vw, 104px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(3.15rem, 8.5vw, 7rem);
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      line-height: 0.94;
+    }
+
+    h1 .serif {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .intro {
+      max-width: 580px;
+      margin: 32px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+      line-height: 1.55;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      margin-top: 42px;
+      color: var(--muted);
+      font: 500 10px/1.4 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta span::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+      vertical-align: 1px;
+    }
+
+    .capabilities {
+      padding-bottom: 10px;
+    }
+
+    .capabilities .section-head {
+      padding-top: 34px;
+    }
+
+    .capability-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .capability-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .capability-list li::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+      vertical-align: 1px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 54px 0 0;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .count {
+      color: var(--muted);
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.1em;
+    }
+
+    .project-list {
+      margin-top: 18px;
+    }
+
+    .project {
+      position: relative;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 190px;
+      gap: clamp(16px, 3vw, 40px);
+      padding: clamp(26px, 3.4vw, 40px) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .project:last-child { border-bottom: 1px solid var(--line); }
+
+    .project::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      left: -14px;
+      width: 2px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+
+    .project:hover::before { opacity: 1; }
+
+    .project-num {
+      padding-top: 6px;
+      color: var(--muted);
+      font: 500 11px/1 var(--mono);
+      letter-spacing: 0.08em;
+      transition: color 160ms ease;
+    }
+
+    .project:hover .project-num { color: var(--ink); }
+
+    .project-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .project h3 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .project h3 a {
+      text-decoration: none;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    .project h3 a:hover { text-decoration: underline; }
+
+    .badge {
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font: 500 9px/1.2 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project p {
+      max-width: 650px;
+      margin: 10px 0 15px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card);
+      color: var(--muted);
+      font: 500 9px/1.2 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .project-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      padding-top: 4px;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .project-links a {
+      color: var(--muted);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    .project-links a:first-child {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .project-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(28px, 5vw, 80px);
+      padding: clamp(64px, 9vw, 112px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about h2 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4.2vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+
+    .about h2 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .about-copy p {
+      max-width: 560px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .about-copy p:last-child { margin-bottom: 0; }
+
+    .principles {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 48px);
+      padding-top: clamp(28px, 4vw, 48px);
+      border-top: 1px solid var(--line);
+    }
+
+    .principle span {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font: 500 10px/1 var(--mono);
+      letter-spacing: 0.08em;
+    }
+
+    .principle h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding-block: 28px 36px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .site-footer a {
+      color: var(--ink);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .project {
+        grid-template-columns: 32px minmax(0, 1fr);
+      }
+
+      .project-links {
+        grid-column: 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 16px;
+        text-align: left;
+      }
+
+      .project-links a:first-child { font-weight: 600; }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .capability-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding-block: 18px;
+      }
+
+      nav { font-size: 12px; }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .project-num { padding-top: 0; }
+
+      .project-links { grid-column: 1; }
+
+      .capability-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="No Pressure Lab home">
+      <span class="brand-mark" aria-hidden="true">0</span>
+      <span>No Pressure <em>Lab</em></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="mailto:hej@nopressurelab.com">Contact</a>
+      <a href="https://github.com/nopressurelab" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="kicker">Independent software and hardware studio</p>
+      <h1 id="hero-title">Useful tech.<br><span class="serif">Private by design.</span></h1>
+      <p class="intro">
+        We make privacy-first apps, open data tools and IoT hardware solutions.
+        No growth loops, no surveillance, no pressure.
+      </p>
+      <p class="hero-meta" aria-label="Principles">
+        <span>No accounts</span>
+        <span>No tracking</span>
+        <span>Open where it matters</span>
+      </p>
+    </section>
+
+    <section class="capabilities" aria-labelledby="capabilities-title">
+      <div class="section-head">
+        <h2 id="capabilities-title">Capabilities</h2>
+        <span class="count">09</span>
+      </div>
+      <ul class="capability-list">
+        <li>Security audits</li>
+        <li>Security policy audits</li>
+        <li>Privacy engineering</li>
+        <li>Private AI systems</li>
+        <li>Forward engineering</li>
+        <li>Big data analysis</li>
+        <li>Data pipelines</li>
+        <li>Hardware &amp; IoT</li>
+        <li>Geospatial analysis</li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <span class="count">04</span>
+      </div>
+
+      <div class="project-list">
+        <article class="project">
+          <div class="project-num">01</div>
+          <div class="project-main">
+            <div class="project-title">
+              <h3><a href="https://peakit.io" target="_blank" rel="noopener">peakit</a></h3>
+              <span class="badge">iOS · App Store</span>
+            </div>
+            <p>
+              Alpine planning for hikers, ski tourers and mountaineers. Weather
+              snapped to elevation, slope shading, sun and shadow, offline maps,
+              GPX routes and Meshtastic group tracking — in one map that works
+              when the signal doesn't.
+            </p>
+            <ul class="tags" aria-label="Built with">
+              <li>SwiftUI</li>
+              <li>Offline maps</li>
+              <li>Meshtastic</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://peakit.io" target="_blank" rel="noopener">peakit.io ↗</a>
+            <a href="https://apps.apple.com/us/app/peakit-mountains-forecast/id6792371051" target="_blank" rel="noopener">App Store ↗</a>
+            <a href="https://github.com/nopressurelab/peakit" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-num">02</div>
+          <div class="project-main">
+            <div class="project-title">
+              <h3><a href="https://surfit.app" target="_blank" rel="noopener">SurfIt</a></h3>
+              <span class="badge">iOS</span>
+            </div>
+            <p>
+              Find surf spots near you, score live conditions and see the best
+              days at a glance. Swell, wind, tide and gear guidance, with a
+              48-hour forecast free and no account required.
+            </p>
+            <ul class="tags" aria-label="Built with">
+              <li>SwiftUI</li>
+              <li>Open-Meteo</li>
+              <li>OpenStreetMap</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://surfit.app" target="_blank" rel="noopener">surfit.app ↗</a>
+            <a href="https://github.com/nopressurelabs/surfit" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-num">03</div>
+          <div class="project-main">
+            <div class="project-title">
+              <h3><a href="https://nopressurelab.github.io/dc-map/" target="_blank" rel="noopener">Aragón Datacenter Map</a></h3>
+              <span class="badge">Open data</span>
+            </div>
+            <p>
+              An interactive map of every datacenter project announced in Aragón,
+              Spain — operators, investors, clients, energy and water use,
+              permits and litigation. Every datapoint is cited.
+            </p>
+            <ul class="tags" aria-label="Built with">
+              <li>CC BY 4.0</li>
+              <li>Leaflet</li>
+              <li>Open data</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://nopressurelab.github.io/dc-map/" target="_blank" rel="noopener">Live map ↗</a>
+            <a href="https://github.com/nopressurelab/dc-map" target="_blank" rel="noopener">Source &amp; dataset ↗</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-num">04</div>
+          <div class="project-main">
+            <div class="project-title">
+              <h3><a href="https://nopressurelab.github.io/summer-2026/" target="_blank" rel="noopener">Climate-Silent Coverage</a></h3>
+              <span class="badge">Summer 2026 · Media study</span>
+            </div>
+            <p>
+              A dashboard tracking how major English, French, Spanish, German and
+              Italian newspapers cover heat waves, excess deaths and wildfires —
+              and flagging the stories that omit climate change or government
+              accountability. Every flag is shown with its evidence.
+            </p>
+            <ul class="tags" aria-label="Built with">
+              <li>CC0</li>
+              <li>RSS + GDELT</li>
+              <li>Open data</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://nopressurelab.github.io/summer-2026/" target="_blank" rel="noopener">Live dashboard ↗</a>
+            <a href="https://github.com/nopressurelab/summer-2026" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Small <em>by design.</em></h2>
+      <div class="about-copy">
+        <p>
+          No Pressure Lab is an independent studio. We build a few things
+          carefully: apps that work offline and keep your data on your device,
+          and datasets that make complicated systems legible.
+        </p>
+        <p>
+          We don't do accounts, ad tech or growth loops. Our datasets are open
+          under CC BY 4.0 and CC0. The rest is real, shipped software and
+          hardware.
+        </p>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <span>01</span>
+          <h3>Privacy by default</h3>
+          <p>If the app doesn't need your data, it doesn't ask for it.</p>
+        </div>
+        <div class="principle">
+          <span>02</span>
+          <h3>Open where it counts</h3>
+          <p>Source code and datasets are published when they can be.</p>
+        </div>
+        <div class="principle">
+          <span>03</span>
+          <h3>Built for the real world</h3>
+          <p>Mountains, surf, open data. Tools that earn their place.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 No Pressure Lab</span>
+    <span>No cookies. No analytics. No newsletter pop-up.</span>
+    <a href="mailto:hej@nopressurelab.com">hej@nopressurelab.com</a>
+    <a href="https://github.com/nopressurelab" target="_blank" rel="noopener">github.com/nopressurelab ↗</a>
+  </footer>
+</body>
+</html>
